@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Higgs Studio — Estúdio de Voz Local</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 12v0M8 8v8M12 5v14M16 8v8M20 12v0" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Higgs Studio</div>
+          <div class="brand-sub">ESTÚDIO DE VOZ</div>
+        </div>
+      </div>
+
+      <button class="btn-terracotta sidebar-cta" id="btn-new-creation">+ Nova criação</button>
+
+      <nav class="nav-groups">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">⌂</span>
+          <span>Início</span>
+        </button>
+
+        <div class="nav-label">ESTÚDIO</div>
+        <button class="nav-item" data-view="voices">
+          <span class="nav-icon">🎙</span>
+          <span>Vozes</span>
+        </button>
+        <button class="nav-item" data-view="generate">
+          <span class="nav-icon">≋</span>
+          <span>Gerar</span>
+        </button>
+        <button class="nav-item" data-view="batches">
+          <span class="nav-icon">▤</span>
+          <span>Lotes</span>
+        </button>
+
+        <div class="nav-label">ACERVO</div>
+        <button class="nav-item" data-view="history">
+          <span class="nav-icon">◷</span>
+          <span>Histórico</span>
+        </button>
+
+        <div class="nav-label">SISTEMA</div>
+        <button class="nav-item" data-view="setup">
+          <span class="nav-icon">⚙</span>
+          <span>Configuração</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="sidebar-status">
+          <span class="status-dot" id="sidebar-dot"></span>
+          <div>
+            <div class="status-title" id="sidebar-status-title">Verificando...</div>
+            <div class="status-sub" id="sidebar-status-sub">Higgs TTS 3 · Local</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <div id="readiness-alert" class="alert-banner hidden"></div>
+
+      <!-- HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="eyebrow">ESTÚDIO LOCAL · HIGGS TTS 3</div>
+        <h1 class="hero-title">Do texto à voz,<br><span class="hero-accent">com presença.</span></h1>
+        <p class="hero-desc">
+          Um estúdio de narração na sua máquina: crie e salve vozes clonadas, escolha idioma e efeitos, ou produza falas em lote por personagem em arquivos separados.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-dark" data-goto="generate">Gerar um áudio →</button>
+          <button class="btn-outline" data-goto="voices">Conhecer as vozes</button>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">AÇÕES RÁPIDAS</div>
+            <h2>Comece pelo que precisa</h2>
+          </div>
+          <span class="muted-tag">Tudo processado localmente</span>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" data-goto="generate">
+            <div class="quick-icon icon-terracotta">≋</div>
+            <div class="quick-title">Gerar áudio →</div>
+            <div class="quick-desc">Escolha voz salva, idioma, emoção e efeitos sonoros em WAV ou MP3.</div>
+          </button>
+          <button class="quick-card" data-goto="batches">
+            <div class="quick-icon icon-slate">▤</div>
+            <div class="quick-title">Criar lote →</div>
+            <div class="quick-desc">Várias falas com personagens diferentes, entregues em arquivos separados.</div>
+          </button>
+          <button class="quick-card" id="home-open-create-voice">
+            <div class="quick-icon icon-amber">🎙</div>
+            <div class="quick-title">Criar voz →</div>
+            <div class="quick-desc">Clone uma referência de áudio e salve na sua biblioteca local.</div>
+          </button>
+        </div>
+
+        <div class="home-bottom-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">RECENTES</div>
+                <h3>Seus últimos áudios</h3>
+              </div>
+              <button class="link-btn" data-goto="history">Ver histórico</button>
+            </div>
+            <div id="home-recent-list" class="recent-list"></div>
+          </div>
+
+          <div class="home-side-col">
+            <div class="card">
+              <div class="eyebrow">PRIMEIROS PASSOS</div>
+              <h3>Um fluxo em três tempos</h3>
+              <ol class="steps-list">
+                <li><strong>Crie ou escolha uma voz</strong><span>Suba um trecho de 5–10s uma única vez e salve na biblioteca.</span></li>
+                <li><strong>Escreva e ajuste efeitos</strong><span>Defina idioma, emoção, pausas e pós-processamento.</span></li>
+                <li><strong>Exporte em WAV ou MP3</strong><span>Baixe individualmente ou em lotes por personagem (ZIP).</span></li>
+              </ol>
+            </div>
+
+            <div class="card card-dark">
+              <div class="eyebrow-light">NESTA MÁQUINA</div>
+              <h4>Seus áudios não saem do computador.</h4>
+              <p>O Higgs Studio roda diretamente na sua GPU local, sem nuvem, sem fila e sem limite de créditos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOICES VIEW -->
+      <section class="view" id="view-voices">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">BIBLIOTECA</div>
+            <h1>Vozes</h1>
+            <p class="page-desc">Clone uma referência de áudio uma única vez e reutilize em qualquer geração ou lote.</p>
+          </div>
+          <button class="btn-terracotta" id="btn-open-voice-modal">+ Criar voz</button>
+        </div>
+
+        <div class="filter-bar card">
+          <input type="search" id="voices-search" class="input search-input" placeholder="Buscar por nome, tag ou descrição..." />
+          <div class="filter-controls">
+            <select id="voices-lang-filter" class="select">
+              <option value="">Todos os idiomas</option>
+            </select>
+            <button class="chip-toggle" id="voices-fav-filter">☆ Favoritas</button>
+            <button class="chip-toggle" id="voices-arch-filter">▣ Arquivadas</button>
+          </div>
+        </div>
+
+        <div id="voices-grid" class="voices-grid"></div>
+      </section>
+
+      <!-- GENERATE VIEW -->
+      <section class="view" id="view-generate">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">ESTÚDIO</div>
+            <h1>Gerar áudio</h1>
+            <p class="page-desc">Escolha a voz clonada, o idioma, tags de expressão e efeitos sonoros com exportação em WAV ou MP3.</p>
+          </div>
+        </div>
+
+        <div class="generate-layout">
+          <!-- Left column -->
+          <div class="card form-stack">
+            <div class="two-col">
+              <div class="field">
+                <label for="gen-voice">Voz</label>
+                <select id="gen-voice" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="gen-language">Idioma</label>
+                <select id="gen-language" class="select"></select>
+              </div>
+            </div>
+
+            <div id="gen-adhoc-box" class="sub-box hidden">
+              <div class="field">
+                <label>Clonagem rápida (opcional — sem salvar na biblioteca)</label>
+                <input type="file" id="gen-adhoc-file" accept="audio/*" class="input" />
+              </div>
+              <div class="field">
+                <label for="gen-adhoc-transcript">Transcrição do áudio de referência</label>
+                <input type="text" id="gen-adhoc-transcript" class="input" placeholder="Digite exatamente o que é falado no áudio de exemplo..." />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="gen-text">Texto para falar</label>
+                <span class="hint-text" id="gen-char-count">0 caracteres</span>
+              </div>
+              <textarea id="gen-text" class="textarea" rows="5" placeholder="Digite o texto que deseja gerar... (use pontuação e acentos bem marcados para PT-BR)"></textarea>
+            </div>
+
+            <!-- Expression & Effects -->
+            <div class="sub-box">
+              <div class="sub-box-title">Expressão e estilo (tags Higgs)</div>
+              <div class="three-col">
+                <div class="field">
+                  <label for="gen-emotion">Emoção</label>
+                  <select id="gen-emotion" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="gen-style">Estilo</label>
+                  <select id="gen-style" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="gen-prosody">Prosódia</label>
+                  <select id="gen-prosody" class="select"></select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top: 10px;">
+                <label>Inserir efeito ou pausa na posição do cursor</label>
+                <div id="gen-sfx-chips" class="chips-wrap"></div>
+              </div>
+            </div>
+
+            <!-- Post-processing Audio Effects -->
+            <details class="accordion">
+              <summary>🎛 Efeitos de áudio (pós-processamento)</summary>
+              <div class="accordion-body">
+                <div class="two-col">
+                  <div class="field">
+                    <label>Velocidade: <strong id="lbl-speed">1.00x</strong></label>
+                    <input type="range" id="gen-speed" min="0.6" max="1.5" step="0.05" value="1.0" />
+                  </div>
+                  <div class="field">
+                    <label>Tom (Pitch): <strong id="lbl-pitch">0 st</strong></label>
+                    <input type="range" id="gen-pitch" min="-6" max="6" step="0.5" value="0" />
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="gen-filter">Filtro de timbre</label>
+                    <select id="gen-filter" class="select">
+                      <option value="none">Natural (sem filtro)</option>
+                      <option value="warm">Voz quente (grave suave)</option>
+                      <option value="bright">Brilhante / Presença</option>
+                      <option value="radio">Rádio / Comunicador</option>
+                      <option value="telephone">Telefone</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Eco / Sala: <strong id="lbl-reverb">0%</strong></label>
+                    <input type="range" id="gen-reverb" min="0" max="0.8" step="0.05" value="0" />
+                  </div>
+                </div>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="gen-normalize" checked />
+                  <span>Normalizar volume automaticamente</span>
+                </label>
+              </div>
+            </details>
+
+            <!-- Sampling Presets & Advanced -->
+            <details class="accordion">
+              <summary>⚙ Qualidade e amostragem</summary>
+              <div class="accordion-body">
+                <div class="field">
+                  <label>Perfil rápido</label>
+                  <div class="preset-pills" id="gen-presets"></div>
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label>Temperature: <strong id="lbl-temp">0.40</strong></label>
+                    <input type="range" id="gen-temp" min="0" max="1.5" step="0.05" value="0.4" />
+                  </div>
+                  <div class="field">
+                    <label>Top-p: <strong id="lbl-topp">0.85</strong></label>
+                    <input type="range" id="gen-topp" min="0.1" max="1.0" step="0.01" value="0.85" />
+                  </div>
+                </div>
+                <div class="three-col">
+                  <div class="field">
+                    <label for="gen-topk">Top-k</label>
+                    <input type="number" id="gen-topk" class="input" value="35" min="0" max="1026" />
+                  </div>
+                  <div class="field">
+                    <label for="gen-tokens">Max tokens</label>
+                    <input type="number" id="gen-tokens" class="input" value="2048" min="64" max="4096" step="64" />
+                  </div>
+                  <div class="field">
+                    <label for="gen-seed">Seed (-1 aleatório)</label>
+                    <input type="number" id="gen-seed" class="input" value="-1" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <button class="btn-terracotta btn-lg" id="btn-generate">🔊 Gerar áudio</button>
+          </div>
+
+          <!-- Right column: Result + Examples -->
+          <div class="form-stack">
+            <div class="card" id="gen-result-card">
+              <div class="eyebrow">RESULTADO</div>
+              <h3>Áudio gerado</h3>
+              <div id="gen-result-empty" class="empty-box">
+                <p>O áudio gerado aparecerá aqui, pronto para ouvir e baixar em <strong>WAV</strong> ou <strong>MP3</strong>.</p>
+              </div>
+              <div id="gen-result-ready" class="hidden">
+                <div class="result-meta" id="gen-result-meta"></div>
+                <audio id="gen-result-audio" controls style="width: 100%; margin: 12px 0;"></audio>
+                <div class="download-row">
+                  <a id="gen-dl-wav" class="btn-dark" download>⬇ Baixar WAV</a>
+                  <a id="gen-dl-mp3" class="btn-outline" download>⬇ Baixar MP3</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="eyebrow">EXEMPLOS RÁPIDOS</div>
+              <h3>Testar com um clique</h3>
+              <div class="examples-list">
+                <button class="example-btn" data-example="Olá! Este é um teste de geração de voz em português, com pontuação clara e natural.">
+                  🇧🇷 Narração natural em PT-BR
+                </button>
+                <button class="example-btn" data-example="Nossa, isso ficou muito engraçado! <|sfx:laughter|>Haha, não esperava por essa." data-emotion="amusement">
+                  😂 Diálogo expressivo com risada
+                </button>
+                <button class="example-btn" data-example="Atenção unidades! <|prosody:pause|> Confirmem posição no setor norte." data-emotion="determination">
+                  📻 Chamada dramática com pausa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BATCHES VIEW -->
+      <section class="view" id="view-batches">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">PRODUÇÃO EM SÉRIE</div>
+            <h1>Lotes</h1>
+            <p class="page-desc">Gere várias falas com personagens e vozes diferentes. Cada linha vira um arquivo separado, pronto para baixar em ZIP (WAV ou MP3).</p>
+          </div>
+        </div>
+
+        <!-- Batch Creation Card -->
+        <div class="batches-create-grid" id="batch-create-panel">
+          <div class="card form-stack">
+            <h3>+ Colar roteiro ou lista</h3>
+            <p class="hint-text">Use <code>[Personagem] fala...</code> ou <code>Personagem: fala...</code> para associar vozes automaticamente, ou uma fala por linha.</p>
+            <div class="two-col">
+              <div class="field">
+                <label for="batch-name">Nome do lote</label>
+                <input type="text" id="batch-name" class="input" placeholder="Ex.: Diálogo Cena 01" />
+              </div>
+              <div class="field">
+                <label for="batch-lang">Idioma</label>
+                <select id="batch-lang" class="select"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="batch-default-voice">Voz padrão (quando não houver personagem)</label>
+              <select id="batch-default-voice" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="batch-raw-text">Falas</label>
+              <textarea id="batch-raw-text" class="textarea" rows="6" placeholder="[Lucia] Na verdade, esse carro não é meu!&#10;[Bento] Como assim? A gente precisa sair daqui agora.&#10;[Lucia] Entra logo e não faz pergunta."></textarea>
+            </div>
+            <button class="btn-dark" id="btn-create-batch-text">Criar lote para revisão →</button>
+          </div>
+
+          <div class="card form-stack">
+            <h3>⇪ Importar arquivo</h3>
+            <p class="hint-text">Envie um <code>.txt</code> (uma fala por linha ou com <code>[Personagem]</code>) ou <code>.csv</code> com colunas <code>personagem, texto, emocao</code>.</p>
+            <label class="dropzone" for="batch-file-input">
+              <input type="file" id="batch-file-input" accept=".txt,.csv" hidden />
+              <div class="dropzone-icon">📄</div>
+              <div class="dropzone-title">Escolher arquivo TXT ou CSV</div>
+              <div class="dropzone-sub" id="batch-file-name">Nenhum arquivo selecionado</div>
+            </label>
+            <button class="btn-outline" id="btn-create-batch-file">Importar e revisar →</button>
+          </div>
+        </div>
+
+        <!-- Active Batch Revision / Runner -->
+        <div id="batch-detail-panel" class="card hidden" style="margin-top: 24px;">
+          <div class="batch-detail-head">
+            <div>
+              <div class="eyebrow">REVISÃO E GERAÇÃO DO LOTE</div>
+              <h2 id="batch-detail-title">Lote</h2>
+              <div class="hint-text" id="batch-detail-stats"></div>
+            </div>
+            <div class="batch-detail-actions">
+              <button class="btn-outline" id="btn-batch-back">← Voltar</button>
+              <button class="btn-terracotta" id="btn-batch-run">▶ Gerar pendentes</button>
+              <button class="btn-outline hidden" id="btn-batch-cancel">■ Pausar</button>
+              <div class="zip-group">
+                <select id="batch-zip-format" class="select select-sm">
+                  <option value="wav">ZIP em WAV</option>
+                  <option value="mp3">ZIP em MP3</option>
+                </select>
+                <a id="btn-batch-zip" class="btn-dark" href="#">⬇ Baixar tudo (.ZIP)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="batch-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Personagem / Arquivo</th>
+                  <th>Voz atribuída</th>
+                  <th>Emoção</th>
+                  <th>Texto da fala</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="batch-items-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Saved Batches List -->
+        <div class="section-header" style="margin-top: 32px;">
+          <div>
+            <div class="eyebrow">SEUS LOTES</div>
+            <h2>Produção em lote</h2>
+          </div>
+        </div>
+        <div id="batches-list" class="batches-list"></div>
+      </section>
+
+      <!-- HISTORY VIEW -->
+      <section class="view" id="view-history">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">ACERVO</div>
+            <h1>Histórico</h1>
+            <p class="page-desc">Todos os áudios gerados individualmente, prontos para ouvir ou baixar em WAV e MP3.</p>
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- SETUP VIEW -->
+      <section class="view" id="view-setup">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SISTEMA</div>
+            <h1>Configuração e Modelos</h1>
+            <p class="page-desc">Gerencie o download local dos modelos Higgs Audio v3 e Moonshine ASR e verifique sua GPU.</p>
+          </div>
+          <button class="btn-outline" id="btn-refresh-status">🔄 Atualizar status</button>
+        </div>
+
+        <div class="two-col">
+          <div class="card form-stack">
+            <h3>📥 Baixar modelos</h3>
+            <pre class="info-pre" id="setup-model-info"></pre>
+            <div class="hero-actions">
+              <button class="btn-terracotta" id="btn-download-models">⬇ Baixar todos os modelos</button>
+              <button class="btn-outline" id="btn-cancel-download">✖ Cancelar</button>
+            </div>
+            <pre class="log-pre hidden" id="setup-download-log"></pre>
+          </div>
+
+          <div class="card form-stack">
+            <h3>🖥 Status do sistema</h3>
+            <pre class="info-pre" id="setup-system-status"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Persistent Bottom Audio Player -->
+  <div class="player-bar hidden" id="player-bar">
+    <button class="player-play-btn" id="player-toggle">▶</button>
+    <div class="player-info">
+      <div class="player-eyebrow" id="player-eyebrow">REPRODUZINDO</div>
+      <div class="player-title" id="player-title">—</div>
+    </div>
+    <input type="range" id="player-seek" class="player-seek" min="0" max="100" value="0" />
+    <span class="player-time" id="player-time">0:00 / 0:00</span>
+    <div class="player-downloads" id="player-downloads">
+      <a id="player-dl-wav" class="btn-outline btn-xs" download>WAV</a>
+      <a id="player-dl-mp3" class="btn-dark btn-xs" download>MP3</a>
+    </div>
+    <audio id="global-audio"></audio>
+  </div>
+
+  <!-- Create / Edit Voice Modal -->
+  <div class="modal-backdrop hidden" id="voice-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">CLONAGEM DE VOZ</div>
+          <h2 id="voice-modal-title">Criar nova voz</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-voice-modal">✕</button>
+      </div>
+      <form id="voice-form" class="form-stack">
+        <input type="hidden" id="vf-id" />
+        <div class="two-col">
+          <div class="field">
+            <label for="vf-name">Nome da voz *</label>
+            <input type="text" id="vf-name" class="input" required placeholder="Ex.: Lucia, Narrador Grave..." />
+          </div>
+          <div class="field">
+            <label for="vf-lang">Idioma principal</label>
+            <select id="vf-lang" class="select"></select>
+          </div>
+        </div>
+        <div class="field" id="vf-audio-group">
+          <label for="vf-audio">Áudio de referência (5 a 15s limpos — WAV, MP3, M4A, OGG) *</label>
+          <div class="file-row">
+            <input type="file" id="vf-audio" accept="audio/*" class="input" />
+            <button type="button" class="btn-outline" id="btn-vf-transcribe">Auto-transcrever (EN)</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="vf-transcript">Transcrição exata do áudio de referência</label>
+          <textarea id="vf-transcript" class="textarea" rows="2" placeholder="Para PT-BR, digite exatamente o que a pessoa fala no áudio..."></textarea>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="vf-desc">Descrição</label>
+            <input type="text" id="vf-desc" class="input" placeholder="Ex.: Voz de comercial, tom firme" />
+          </div>
+          <div class="field">
+            <label for="vf-tags">Tags (separadas por vírgula)</label>
+            <input type="text" id="vf-tags" class="input" placeholder="Ex.: FEMININA, LEITURA, ADS" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="btn-cancel-voice-modal">Cancelar</button>
+          <button type="submit" class="btn-terracotta" id="btn-save-voice">Salvar voz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+

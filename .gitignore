@@ -21,6 +21,8 @@ env/
 # App-generated directories
 logs/
 outputs/
+voices/
+.agent/
 
 # Models (large weights — download via the Setup tab)
 models/

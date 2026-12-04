@@ -1,148 +1,142 @@
 <div align="center">
 
-# 🍋 Higgs Studio
+# 🎙️ Higgs Studio 2
 
-### Local, expressive text-to-speech with a real expression console.
+### Estúdio local de síntese e clonagem de voz com interface estilo Speech Studio.
 
-**Zero-shot voice cloning · 100+ languages · inline control over emotion, style, prosody & sound effects — all running on your own GPU.**
+**Clonagem de voz com biblioteca local · Multi-idiomas · Controle de emoção, estilo, prosódia e efeitos · Geração em lote por personagem com exportação em WAV ou MP3 — tudo rodando na sua própria GPU.**
 
-*A clean Gradio front-end for [Higgs Audio v3 TTS](https://huggingface.co/bosonai/higgs-tts-3-4b) by Boson AI.*
+*Um fork evoluído do projeto original [Higgs Studio](https://github.com/sjfischr/higgs-studio), baseado no modelo [Higgs Audio v3 TTS](https://huggingface.co/bosonai/higgs-tts-3-4b) da Boson AI.*
 
 </div>
 
 ---
 
-> ⚠️ **Read the [Responsible Use](#-responsible-use--consent) section before you do anything.** Higgs Studio can clone a human voice from a few seconds of audio. That power comes with rules — legal ones and decent-person ones. This tool is for **your own voice and voices you have explicit permission to use.** Nothing else.
+> ⚠️ **Leia a seção [Uso Responsável e Consentimento](#-uso-responsável-e-consentimento) antes de começar.** O Higgs Studio 2 permite clonar uma voz humana a partir de poucos segundos de áudio. Esse recurso exige responsabilidade legal e ética: utilize apenas **a sua própria voz ou vozes com autorização explícita**.
 
 ---
 
-## Why this exists
+## Sobre este fork (Higgs Studio 2)
 
-Most local TTS front-ends give you a single text box and call it a day, which means the model's best trick — controlling *how* a line is delivered — stays buried. Higgs v3 can shift emotion, style, pitch, speed, pauses, and drop in sound effects mid-sentence, all from inline tags. Higgs Studio surfaces every one of those in the UI so you can actually use them, then runs the whole thing locally with no quotas, no per-character billing, and no audio leaving your machine.
+O **Higgs Studio 2** é um fork do projeto original [`sjfischr/higgs-studio`](https://github.com/sjfischr/higgs-studio), reestruturado com uma interface web própria em **FastAPI + HTML/CSS/JS** inspirada no **Speech Studio**, mantendo 100% do processamento local na sua GPU sem nuvem, sem conta e sem limites de uso.
 
-## Features
+### Principais novidades e melhorias desta versão
 
-- 🎙️ **Expression console** — emotion, style, and prosody pickers plus one-click sound-effect and pause buttons that inject the right control tokens for you.
-- 🗣️ **Zero-shot voice cloning** — drop in a reference clip; the app auto-transcribes it on CPU to sharpen fidelity (consent required — see below).
-- 🌍 **100+ languages** — single-digit WER/CER across 85 production-quality languages.
-- 🖥️ **Fully local** — runs on your CUDA GPU. No ZeroGPU quotas, no API keys, no telemetry.
-- 🎛️ **Sampling control** — temperature, top-p, top-k, seed, max-tokens, all exposed.
-- 💅 **Glassmorphism UI** — tabbed layout, system-status panel, streaming model downloader.
+- **Interface Web Editorial (estilo Speech Studio):** navegação lateral fixa (`Início`, `Vozes`, `Gerar`, `Lotes`, `Histórico`, `Configuração`) e **player de áudio fixo no rodapé** para ouvir prévias e resultados sem sair da tela.
+- **Biblioteca de Vozes Clonadas (`Vozes`):** envie um áudio de referência uma única vez (WAV, MP3, M4A, OGG), adicione transcrição, idioma, descrição e tags, favorite ou arquive vozes e reutilize-as com um clique.
+- **Tela `Gerar` aprimorada:**
+  - Seleção direta de **voz salva** (ou clonagem rápida avulsa) e **idioma** (`pt-BR`, `en-US`, `es-ES`, `fr-FR`, `de-DE`, `it-IT`, `ja-JP`, `zh-CN`) com ajuste automático do perfil de amostragem.
+  - **Inserção na posição do cursor** para efeitos sonoros (`<|sfx:...|>` ) e pausas (`<|prosody:pause|>`), além de seletores de emoção, estilo e prosódia.
+  - **Efeitos de áudio pós-processados (via FFmpeg):** velocidade, tom (pitch em semitons), filtros de timbre (`warm`, `bright`, `radio`, `telephone`), eco/sala e normalização automática de volume.
+- **Exportação em WAV ou MP3:** escolha baixar qualquer áudio gerado individualmente ou em lote no formato **WAV** ou **MP3**.
+- **Lotes Multi-Personagem (`Lotes`):** cole um roteiro com marcadores (`[Lucia] fala...` ou `Lucia: fala...`) ou importe um arquivo `.txt`/`.csv`, revise linha a linha escolhendo a voz e emoção de cada personagem em uma tabela, acompanhe o progresso na GPU, regenere falas individuais e baixe **cada linha em um arquivo separado dentro de um `.zip`** (em WAV ou MP3) acompanhado de `roteiro_manifesto.txt`.
+- **Histórico local (`Histórico`):** acervo pesquisável de todas as gerações individuais com reprodução instantânea e download em WAV ou MP3.
 
-## Quick start
+---
+
+## Instalação e Início Rápido
 
 ```bash
-git clone https://github.com/sjfischr/higgs-studio.git
-cd higgs-studio
-pip install -r requirements.txt        # install the CUDA build of torch from pytorch.org
+git clone https://github.com/Hootek/higgs-studio2.git
+cd higgs-studio2
+pip install -r requirements.txt        # instale o PyTorch com suporte a CUDA em pytorch.org
 python app.py
 ```
 
-Open the **⚙️ Setup** tab → **Download all models** (~9.4 GB), wait for it to finish, then head to **🎙️ Studio**.
+No Windows, após configurar o ambiente virtual `venv`, você também pode iniciar com um clique pelo arquivo **`Iniciar Higgs Studio.bat`**.
 
-> **A note on the model repo:** Higgs Studio downloads the transformers-ported build
-> [`multimodalart/higgs-audio-v3-tts-4b-transformers`](https://huggingface.co/multimodalart/higgs-audio-v3-tts-4b-transformers),
-> which is what exposes `generate_speech()` to plain 🤗 Transformers. Boson's raw
-> `bosonai/higgs-tts-3-4b` weights are built for vLLM-Omni / SGLang-Omni serving and
-> won't drive this app directly. Same v3 model, different packaging.
+1. Ao abrir no navegador (`http://127.0.0.1:8000`), vá na aba **⚙ Configuração** → **⬇ Baixar todos os modelos** (~9,4 GB) e aguarde a conclusão.
+2. Depois acesse **🎙 Vozes** para clonar e salvar suas vozes, **≋ Gerar** para falas individuais ou **▤ Lotes** para diálogos e produções com vários personagens.
 
-## Hardware
+> **Nota sobre o repositório do modelo:** o aplicativo baixa automaticamente a versão convertida para 🤗 Transformers [`multimodalart/higgs-audio-v3-tts-4b-transformers`](https://huggingface.co/multimodalart/higgs-audio-v3-tts-4b-transformers), que expõe `generate_speech()` diretamente. Os pesos originais `bosonai/higgs-tts-3-4b` são voltados para vLLM-Omni / SGLang-Omni e não acionam este app diretamente.
 
-| | |
+> **Nota sobre FFmpeg (opcional, recomendado):** para converter downloads em **MP3** e aplicar efeitos de pós-processamento (velocidade, pitch, filtros e eco), tenha o `ffmpeg` instalado e disponível no `PATH` do sistema. Sem ele, a geração e o download em **WAV** continuam funcionando normalmente.
+
+---
+
+## Requisitos de Hardware
+
+| Componente | Recomendado |
 |---|---|
-| **GPU** | NVIDIA with ~12 GB+ VRAM (runs comfortably real-time on an RTX 4090) |
-| **Disk** | ~12 GB free for model weights |
-| **OS** | Linux / Windows with a CUDA-enabled PyTorch |
+| **GPU** | NVIDIA com ~12 GB+ de VRAM (roda com folga em tempo real em uma RTX 4090) |
+| **Disco** | ~12 GB livres para os pesos dos modelos e áudios gerados |
+| **Sistema** | Windows / Linux com PyTorch habilitado para CUDA |
 
-## Expression tokens
+---
 
-The pickers in the UI insert these for you, but you can also type them straight into the text box. All tags use `<|category:value|>` syntax and can be placed mid-utterance.
+## Tags de Expressão Nativas (Higgs Audio v3)
 
-**Placement rules that matter:** put delivery tags (emotion / style / prosody) at the **start** of a turn; put `<|prosody:pause|>` / `<|prosody:long_pause|>` exactly where the pause should land; and **pair every `<|sfx:…|>` with its onomatopoeia immediately after** (e.g. `<|sfx:laughter|>Haha`). Piling many tags head-to-head with no text between them can make generation wander — lead with intent, then let the words carry it.
+Os seletores e botões da interface inserem estas tags para você, mas você também pode digitá-las diretamente no texto usando a sintaxe `<|categoria:valor|>`:
+
+- **Regras de posicionamento:** tags de entrega (`emotion`, `style`, `prosody` de frase) vão no **início** do texto; `<|prosody:pause|>` e `<|prosody:long_pause|>` vão exatamente onde a pausa deve ocorrer; e cada `<|sfx:...|>` deve ser seguido pela onomatopeia correspondente (ex.: `<|sfx:laughter|>Haha`).
 
 <details>
-<summary><b>Emotion</b> (21)</summary>
+<summary><b>Emoções</b> (21)</summary>
 
 `elation` · `amusement` · `enthusiasm` · `determination` · `pride` · `contentment` · `affection` · `relief` · `contemplation` · `confusion` · `surprise` · `awe` · `longing` · `arousal` · `anger` · `fear` · `disgust` · `bitterness` · `sadness` · `shame` · `helplessness`
 
 </details>
 
 <details>
-<summary><b>Style</b> (3)</summary>
+<summary><b>Estilos</b> (3)</summary>
 
 `singing` · `shouting` · `whispering`
 
 </details>
 
 <details>
-<summary><b>Sound effects</b> (9) — pair with onomatopoeia</summary>
+<summary><b>Efeitos Sonoros</b> (9) — usar com onomatopeia logo após</summary>
 
-| Token | Say right after |
+| Token | Exemplo logo após |
 |---|---|
-| `sfx:cough` | Ahem |
+| `sfx:cough` | Ahem / Cof |
 | `sfx:laughter` | Haha / Hehe |
-| `sfx:crying` | Boohoo / Sob |
+| `sfx:crying` | Buá / Snif |
 | `sfx:screaming` | Ahh / Aaah |
 | `sfx:burping` | Burp |
 | `sfx:humming` | Hmm / Mmm |
-| `sfx:sigh` | Uh / Ahh |
-| `sfx:sniff` | Sff |
-| `sfx:sneeze` | Achoo |
+| `sfx:sigh` | Ah / Ufa |
+| `sfx:sniff` | Sniff |
+| `sfx:sneeze` | Atchim |
 
 </details>
 
 <details>
-<summary><b>Prosody</b> (10)</summary>
+<summary><b>Prosódia</b> (10)</summary>
 
 `speed_very_slow` (≈0.65×) · `speed_slow` (≈0.85×) · `speed_fast` (≈1.2×) · `speed_very_fast` (≈1.4×) · `pitch_low` (≈−3 st) · `pitch_high` (≈+2.5 st) · `pause` (≈400–700 ms) · `long_pause` (≈700–1500 ms) · `expressive_high` · `expressive_low`
 
 </details>
 
-**Example:**
-
+**Exemplo:**
 ```
-<|emotion:amusement|><|prosody:expressive_high|>Wait, that was kind of hilarious. <|sfx:laughter|>Hehe, I was not ready for that.
+<|emotion:amusement|><|prosody:expressive_high|>Nossa, isso ficou muito engraçado! <|sfx:laughter|>Haha, não esperava por essa.
 ```
 
-## 🛡️ Responsible Use & Consent
+---
 
-Higgs Studio synthesizes and clones human voices. **Read this. It's short and it's not optional.**
+## 🛡️ Uso Responsável e Consentimento
 
-**Only clone voices you're allowed to clone.**
-- ✅ Your own voice.
-- ✅ A voice you have **explicit, documented permission** to use.
-- ❌ Anyone else. Full stop.
+O Higgs Studio 2 sintetiza e clona vozes humanas. Utilize este software de forma ética e legal:
 
-**Never use Higgs Studio to:**
-- Impersonate a real person to deceive, defraud, or take action on their behalf.
-- Create voice content of someone without their consent — *especially* anything sexual, harassing, or defamatory.
-- Generate political or election content designed to mislead.
-- Produce robocalls, scam calls, or any communication that pretends to be someone it isn't.
-- Clone the voice of a minor, for any reason.
+- ✅ Utilize **apenas a sua própria voz** ou vozes para as quais você possua **permissão explícita e documentada**.
+- ❌ **Nunca** use para se passar por outra pessoa, aplicar golpes, gerar conteúdo difamatório, assédio, desinformação política ou clonar vozes de menores de idade.
+- **Informe que o áudio foi gerado por IA** sempre que compartilhar o material, para não enganar ouvintes.
 
-**The law is real and getting realer.** Voice is now a protected right in a growing number of places. Tennessee's **ELVIS Act** makes unauthorized voice cloning actionable and explicitly reaches the *distribution* of cloning tools; the federal **NO FAKES Act** (advancing through Congress as of mid-2026) would create liability for producing *or distributing* unauthorized digital voice replicas. "I only ran the software" is not the safe harbor people assume it is. Know your local law before you generate.
+Este projeto não inclui marca d'água nem verificação de identidade — é uma ferramenta local de criação e pesquisa, e toda a responsabilidade pelo uso recai sobre quem o executa.
 
-**Disclose AI-generated audio** when you share it, so listeners aren't deceived.
+---
 
-This project ships **no watermarking or identity verification** — it's a local research tool, not a managed platform. That puts the entire burden of responsible use on **you**. If you can't carry that, don't use it.
+## Licença, Créditos e Atribuição
 
-> Built something cool and consensual with it? That's the point. Built something that hurts someone? That's on you, and the maintainers want no part of it.
-
-## License & attribution
-
-- **Higgs Studio code:** [MIT] © its contributors.
-- **Higgs Audio v3 model:** governed by the **Boson Higgs TTS 3 Research and Non-Commercial License.** Personal, non-commercial, self-hosted use only. **Commercial, hosted, or revenue-generating use requires a separate license from [Boson AI](https://www.boson.ai/).** This repo is non-commercial by design.
-- **Original Gradio app:** adapted from [`multimodalart/higgs-audio-v3-tts`](https://huggingface.co/spaces/multimodalart/higgs-audio-v3-tts).   
-- **Moonshine ASR:** [`UsefulSensors/moonshine-base`](https://huggingface.co/UsefulSensors/moonshine-base), used for reference-clip transcription.
-
-By using this software you agree to the model license and to the responsible-use terms above.
-
-## Acknowledgments
-
-Higgs Audio v3 by **Boson AI** · transformers port by **multimodalart** · ASR by **Useful Sensors**.
+- **Fork Higgs Studio 2:** derivado do projeto original [`sjfischr/higgs-studio`](https://github.com/sjfischr/higgs-studio) (licença MIT).
+- **Código do Higgs Studio / Higgs Studio 2:** [MIT](LICENSE) © seus contribuidores.
+- **Modelo Higgs Audio v3:** regido pela **Boson Higgs TTS 3 Research and Non-Commercial License** — uso pessoal, não comercial e auto-hospedado. Para uso comercial, consulte a [Boson AI](https://www.boson.ai/).
+- **App original de referência:** adaptado de [`multimodalart/higgs-audio-v3-tts`](https://huggingface.co/spaces/multimodalart/higgs-audio-v3-tts).
+- **Moonshine ASR:** [`UsefulSensors/moonshine-base`](https://huggingface.co/UsefulSensors/moonshine-base), usado na transcrição automática de clipes de referência.
 
 ---
 
 <div align="center">
-<sub>Higgs Studio is an independent, non-commercial wrapper. Not affiliated with or endorsed by Boson AI.</sub>
+<sub>Higgs Studio 2 é um fork independente e não comercial. Não é afiliado nem endossado pela Boson AI.</sub>
 </div>
